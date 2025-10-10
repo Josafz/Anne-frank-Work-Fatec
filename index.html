@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+  <meta charset="utf-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>O Diário de Anne Frank — Projeto</title>
+
+  <meta name="description" content="Site escolar sobre O Diário de Anne Frank: quem era, histórico, curiosidades e trechos para estudo." />
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+
+  <style>
+
+    :root {
+
+      --bg: #F3F4F6;
+
+      --card: #FFFFFF;
+
+      --text: #2E2E2E;
+
+      --text-secondary: #555555;
+
+      --border: #D9D9D9;
+
+      --accent: #8FA3B3;
+
+      --accent-hover: #7B94A5;
+
+      --radius: 10px;
+
+      font-family: 'Inter', system-ui, sans-serif;
+
+    }
+
+
+
+    * { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+
+  /* --- CÓDIGO DA IMAGEM DE FUNDO --- */
+  /* Substitua 'caminho/para/sua/imagem.jpg' pelo nome ou URL da sua imagem */
+   background-image: url('img/annebg.jpg');
+  
+  /* A cor de fundo será mostrada se a imagem não carregar */
+  background-color: #1C1C1C; /* Usei um cinza escuro para combinar com seu site */
+
+  /* Ajustes para a imagem preencher a tela */
+  background-size: cover;          /* Faz a imagem cobrir toda a área */
+  background-position: center;     /* Centraliza a imagem */
+  background-attachment: fixed;    /* Deixa a imagem fixa no fundo ao rolar a página */
+  background-repeat: no-repeat;    /* Garante que a imagem não se repita */
+}
+
+
+
+    .wrap { max-width: 1000px; margin: 0 auto; }
+
+
+
+    header {
+
+      background: var(--card);
+
+      border-bottom: 1px solid var(--border);
+
+      padding: 20px 24px;
+
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+
+    }
+
+    header h1 { font-size: 26px; margin: 0; color: var(--text); }
+
+    header p { margin: 6px 0 0; color: var(--text-secondary); }
+
+
+
+    nav {
+
+      display: flex;
+
+      flex-wrap: wrap;
+
+      gap: 8px;
+
+      background: var(--card);
+
+      padding: 10px 20px;
+
+      border-bottom: 1px solid var(--border);
+
+      justify-content: center;
+
+    }
+
+
+
+    .tab {
+
+      background: var(--bg);
+
+      border: 1px solid var(--border);
+
+      border-radius: 6px;
+
+      padding: 8px 14px;
+
+      color: var(--text);
+
+      font-size: 14px;
+
+      cursor: pointer;
+
+      transition: background .18s, transform .12s;
+
+    }
+
+    .tab:hover { background: var(--accent-hover); color: #fff; transform: translateY(-2px); }
+
+    .tab:focus { outline: 2px solid rgba(143,163,179,0.25); outline-offset: 2px; }
+
+    .tab.active { background: var(--accent); color: #fff; font-weight: 600; }
+
+
+
+    main {
+
+      display: grid;
+
+      grid-template-columns: 1fr 300px;
+
+      gap: 24px;
+
+      margin: 24px auto;
+
+      max-width: 1000px;
+
+      padding: 0 20px 40px;
+
+    }
+
+
+
+    .card {
+
+      background: var(--card);
+
+      border: 1px solid var(--border);
+
+      border-radius: var(--radius);
+
+      padding: 20px;
+
+      box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+
+    }
+
+
+
+    h2 {
+
+      font-size: 20px;
+
+      margin-bottom: 10px;
+
+      color: var(--text);
+
+      border-bottom: 1px solid var(--border);
+
+      padding-bottom: 6px;
+
+    }
+
+
+
+    p { color: var(--text-secondary); margin-top: 8px; }
+
+
+
+    aside .card { position: sticky; top: 20px; }
+
+
+
+    .meta { margin-top: 10px; display:flex; gap:8px; flex-wrap:wrap; }
+
+    .meta div { background: var(--bg); padding:6px 10px; border-radius:6px; font-size:13px; color:var(--text); }
+
+
+
+    .timeline { list-style:none; padding-left:0; margin-top:12px; }
+
+    .timeline li { margin: 8px 0; color: var(--text-secondary); font-size:14px; padding-left:6px; border-left:2px solid rgba(143,163,179,0.08); }
+
+
+
+    .curios { display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+  align-items: stretch; /* MUDANÇA: de 'start' para 'stretch' */ }
+
+
+
+    .chip {
+  background: var(--bg);
+  border-left: 4px solid var(--accent);
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%; /* ADICIONADO: para garantir que o card ocupe todo o espaço */
+      gap:10px;
+
+    }
+
+
+
+    .chip img { width:100%; border-radius:6px; margin-top:0; display:block; object-fit:cover; }
+
+
+
+    /* --- NOVO: CSS para o Lightbox e Thumbnails de Vídeo --- */
+.video-thumbnail {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  display: block;
+  background-color: #000;
+}
+
+.video-thumbnail::after {
+  content: '';
+  display: block;
+  padding-top: 100%; /* Mantém o container quadrado (1:1) */
+}
+
+.video-thumbnail img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.video-thumbnail:hover img {
+  transform: scale(1.05);
+}
+
+.video-thumbnail svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50px;
+  height: 50px;
+  color: rgba(255, 255, 255, 0.85);
+  background-color: rgba(0, 0, 0, 0.4);
+  border-radius: 50%;
+  padding: 10px;
+  pointer-events: none; /* Garante que o clique vá para o botão */
+  transition: background-color 0.2s;
+}
+
+.video-thumbnail:hover svg {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+.lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  /* As 3 linhas abaixo são responsáveis pela centralização */
+  display: flex;
+  justify-content: center; /* Centraliza horizontalmente */
+  align-items: center;    /* Centraliza verticalmente */
+  z-index: 1000;
+  padding: 20px;
+}
+
+.lightbox-content {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  background-color: #1c1c1c;
+  border-radius: var(--radius);
+  padding: 10px;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: -35px;
+  right: -5px;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 36px;
+  font-weight: bold;
+  cursor: pointer;
+  line-height: 1;
+}
+/* --- FIM DO NOVO CSS --- */
+    iframe { border-radius:6px; }
+
+
+
+    .content-img { float:left; margin:0 18px 10px 0; border-radius:8px; width:200px; object-fit:cover; }
+
+
+
+    .hidden { display: none; }
+
+
+
+    footer {
+
+      background: var(--card);
+
+      border-top: 1px solid var(--border);
+
+      text-align: center;
+
+      padding: 16px;
+
+      color: var(--text-secondary);
+
+      font-size: 13px;
+
+      margin-top: 30px;
+
+    }
+
+
+
+    a { color: var(--accent); text-decoration: none; }
+
+    a:hover { text-decoration: underline; }
+
+
+
+    @media (max-width: 880px) {
+
+      main { grid-template-columns: 1fr; padding-bottom:40px; }
+
+      .content-img { float:none; width:100%; margin:0 0 12px 0; }
+
+      nav { justify-content: flex-start; overflow-x:auto; }
+
+      .curios { grid-template-columns: 1fr; }
+
+      .video-square { padding-top: 100%; } /* continua quadrado no mobile */
+
+    }
+
+  </style>
+
+</head>
+
+
+
+<body >
+
+  <div class="wrap">
+
+    <header>
+      
+
+      <h1>O Diário de Anne Frank</h1>
+
+      <p>Trabalho escolar — resumo, contexto e curiosidades</p>
+
+    </header>
+
+
+
+    <nav id="nav" aria-label="Seções do site">
+
+      <button type="button" class="tab active" data-target="home">Início</button>
+
+      <button type="button" class="tab" data-target="quem">Quem era</button>
+
+      <button type="button" class="tab" data-target="resumo">O que aconteceu</button>
+
+      <button type="button" class="tab" data-target="historia">Linha do tempo</button>
+
+      <button type="button" class="tab" data-target="curiosidades">Curiosidades</button>
+
+      <button type="button" class="tab" data-target="atualidade">Eco do diário</button>
+
+      <button type="button" class="tab" data-target="bibliografia">Bibliografia</button>
+
+    </nav>
+
+
+
+    <main>
+
+      <section class="card content" id="home">
+
+        <h2>Apresentação</h2>
+
+        <p>Este site resume de forma clara e respeitosa o livro <em>O Diário de Anne Frank</em>, apresentando biografia, contexto histórico, linha do tempo com os fatos principais, curiosidades e trechos para estudo. O objetivo é ajudar na apresentação escolar de forma simples, organizada e visualmente agradável.</p>
+
+      </section>
+
+
+
+      <aside>
+
+        <div class="card">
+
+          <strong>Informações rápidas</strong>
+
+          <div class="meta">
+
+            <div>Autora: Anne Frank</div>
+
+            <div>Tipo: Diário / Memórias</div>
+
+            <div>Local: Amsterdã</div>
+
+          </div>
+
+
+
+          <ul class="timeline" aria-hidden="false">
+
+            <li><strong>1929</strong> — Nasce Anne Frank em Frankfurt, Alemanha.</li>
+
+            <li><strong>1940</strong> — A Alemanha ocupa os Países Baixos.</li>
+
+            <li><strong>1942</strong> — A família Frank vai para o esconderijo secreto.</li>
+
+            <li><strong>1944</strong> — O esconderijo é descoberto.</li>
+
+          </ul>
+
+
+
+          <div style="margin-top:12px">
+
+            <a href="#" onclick="showSection('historia'); return false;">Ver linha do tempo</a>
+
+          </div>
+
+        </div>
+
+      </aside>
+
+
+
+      <section class="card content hidden" id="quem">
+
+        <h2>Quem era Anne Frank?</h2>
+
+        <img src="img/anne.jpg" alt="Anne Frank sorrindo em uma foto escolar" class="content-img">
+
+        <p>Annelies Marie Frank, nascida em 12 de junho de 1929, em Frankfurt, Alemanha, era uma menina judia que se mudou com a família para Amsterdã para fugir do crescente antissemitismo na Alemanha nazista. Anne era vibrante, inteligente e sonhava em ser escritora ou jornalista. Recebeu um diário de presente aos 13 anos e começou a registrar seus pensamentos, medos e sonhos.</p>
+
+        <p>Durante a ocupação nazista, a família Frank viveu escondida em um anexo secreto por aproximadamente dois anos. O diário de Anne se tornou, depois da guerra, um dos documentos mais conhecidos que mostram a vida de civis sob perseguição e a voz humana por trás das estatísticas históricas.</p>
+
+      </section>
+
+
+
+      <section class="card content hidden" id="resumo">
+
+        <h2>O que aconteceu — Resumo</h2>
+
+        <p>Em 1940, a Alemanha ocupou os Países Baixos. Em julho de 1942, para escapar das deportações, a família Frank entrou no esconderijo anexo ao prédio onde o pai, Otto Frank, trabalhava. Outras quatro pessoas juntaram-se a eles: a família Van Pels (no livro chamada de Van Daan) e Fritz Pfeffer (chamado de Albert Dussel no diário).</p>
+
+        <p>No anexo, os ocupantes viviam em silêncio quase total durante o dia, com rotinas estritas para evitar que trabalhadores do prédio os notassem. Anne escreveu regularmente no diário, relatando a vida cotidiana, conflitos, esperanças e seu desenvolvimento pessoal. Em 4 de agosto de 1944, o anexo foi denunciado — os moradores foram presos e deportados para campos de concentração. Anne morreu de tifo no campo de Bergen-Belsen em 1945. Apenas Otto Frank, seu pai, sobreviveu para publicar o diário.</p>
+
+      </section>
+
+
+
+      <section class="card content hidden" id="historia">
+
+        <h2>Linha do Tempo Completa</h2>
+
+        <ul class="timeline" style="margin-top:6px; font-size:15px">
+
+          <li><strong>1929</strong> — 12 de junho: Nascimento de Anne Frank.</li>
+
+          <li><strong>1933</strong> — Com a ascensão de Hitler, a família Frank se muda para Amsterdã.</li>
+
+          <li><strong>1940</strong> — 10 de maio: Alemanha invade os Países Baixos. Leis antijudaicas são impostas.</li>
+
+          <li><strong>1942</strong> — 12 de junho: Anne ganha seu diário.</li>
+
+          <li><strong>1942</strong> — 6 de julho: A família Frank se esconde no Anexo Secreto.</li>
+
+          <li><strong>1944</strong> — 4 de agosto: O esconderijo é descoberto pela Gestapo após uma denúncia.</li>
+
+          <li><strong>1944</strong> — Setembro: Os ocupantes são deportados para Auschwitz.</li>
+
+          <li><strong>1945</strong> — Fevereiro/Março: Anne e sua irmã, Margot, morrem de tifo em Bergen-Belsen.</li>
+
+          <li><strong>1945</strong> — 27 de janeiro: Otto Frank é libertado de Auschwitz. Ele é o único sobrevivente.</li>
+
+          <li><strong>1947</strong> — O diário é publicado pela primeira vez com o título <em>Het Achterhuis</em> (O Anexo).</li>
+
+        </ul>
+
+      </section>
+
+
+
+     <section class="card content hidden" id="curiosidades">
+        <h2>Curiosidades</h2>
+        <div class="curios">
+
+          <div class="chip">
+            <strong>Único registro de Anne</strong>
+            <button type="button" class="video-thumbnail" data-video-id="cqRbCMC5y1A">
+              <img src="https://i3.ytimg.com/vi/cqRbCMC5y1A/hqdefault.jpg" alt="Abrir vídeo: Único registro existente de Anne Frank">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+            </button>
+          </div>
+
+          <div class="chip">
+            <strong>Tour pelo anexo</strong>
+            <button type="button" class="video-thumbnail" data-video-id="dP9KXIKcqQk">
+              <img src="https://i3.ytimg.com/vi/dP9KXIKcqQk/hqdefault.jpg" alt="Abrir vídeo: Tour pelo Anexo Secreto de Anne Frank">
+               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+            </button>
+          </div>
+
+          <div class="chip">
+            <strong>A Estante de Livros</strong>
+            <div class="video-square">
+              <img src="img/estante.jpg" alt="A estante giratória que escondia a entrada do Anexo Secreto">
+            </div>
+          </div>
+
+          <div class="chip">
+            <strong>Página do Diário</strong>
+            <div class="video-square">
+              <img src="img/diario.jpg" alt="Uma página do diário original de Anne Frank">
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <div id="video-lightbox" class="lightbox hidden">
+        <div class="lightbox-content">
+          <button type="button" id="lightbox-close" class="lightbox-close">&times;</button>
+          <div class="video-square">
+            <iframe id="lightbox-iframe" src="" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+
+
+
+      <section class="card content hidden" id="atualidade">
+
+        <h2>O Eco do Diário na Atualidade</h2>
+
+        <p>Mais de 75 anos após sua publicação, o diário de Anne Frank continua extremamente relevante. Ele não é apenas um documento histórico, mas uma poderosa ferramenta de educação contra o preconceito, a discriminação e o autoritarismo.</p>
+
+        <p>O livro é usado em escolas do mundo todo para ensinar sobre o Holocausto de uma forma humana e pessoal, mostrando que por trás dos números de vítimas existiam indivíduos com sonhos e medos. A história de Anne inspira debates sobre direitos humanos, a importância da tolerância e a responsabilidade de lutar contra a injustiça.</p>
+
+      </section>
+
+
+
+      <section class="card content hidden" id="bibliografia">
+
+        <h2>Bibliografia & Referências</h2>
+
+        <ul style="padding-left:0; list-style:none; margin-top:8px;">
+
+          <li style="margin-bottom:8px;">FRANK, Anne. <strong>O Diário de Anne Frank: edição definitiva.</strong> Editora Record.</li>
+
+          <li style="margin-bottom:8px;"><strong>Anne Frank House.</strong> O site oficial da casa de Anne Frank, com museu virtual, artigos e contexto histórico. (www.annefrank.org)</li>
+
+          <li style="margin-bottom:8px;">MÜLLER, Melissa. <strong>Anne Frank: A Biografia.</strong> Editora Record.</li>
+
+          <li style="margin-bottom:8px;"><strong>United States Holocaust Memorial Museum.</strong> Enciclopédia do Holocausto. (www.ushmm.org)</li>
+
+        </ul>
+
+      </section>
+
+    </main>
+
+
+
+    <footer>
+
+      <div style="max-width:760px;margin:0 auto">Feito por Josafá de Sousa e João Casagrande</div>
+
+    </footer>
+
+  </div>
+
+
+
+  <script>
+
+    // JS robusto para alternar seções das abas
+
+    const tabs = document.querySelectorAll('.tab');
+
+    const sections = document.querySelectorAll('section[id]');
+
+    const aside = document.querySelector('aside');
+
+
+
+    function showSection(id) {
+
+      const target = document.getElementById(id);
+
+      if (!target) {
+
+        console.warn('Seção não encontrada:', id);
+
+        return;
+
+      }
+
+      sections.forEach(s => s.classList.add('hidden'));
+
+      target.classList.remove('hidden');
+
+
+
+      if (id === 'home' || window.innerWidth > 880) aside.classList.remove('hidden');
+
+      else aside.classList.add('hidden');
+
+
+
+      tabs.forEach(t => t.classList.toggle('active', t.dataset.target === id));
+
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    }
+
+
+
+    tabs.forEach(btn => {
+
+      btn.addEventListener('click', () => showSection(btn.dataset.target));
+
+    });
+
+
+
+    window.addEventListener('resize', () => {
+
+      const active = document.querySelector('.tab.active');
+
+      if (!active) return;
+
+      const id = active.dataset.target;
+
+      if (window.innerWidth > 880) aside.classList.remove('hidden');
+
+      else if (id !== 'home') aside.classList.add('hidden');
+
+    });
+
+
+
+    // Inicial
+
+    showSection('home');
+    // --- NOVO: JS para controlar o Lightbox de Vídeo ---
+const videoThumbnails = document.querySelectorAll('.video-thumbnail');
+const lightbox = document.getElementById('video-lightbox');
+const lightboxIframe = document.getElementById('lightbox-iframe');
+const lightboxCloseBtn = document.getElementById('lightbox-close');
+
+videoThumbnails.forEach(thumb => {
+  thumb.addEventListener('click', () => {
+    const videoId = thumb.dataset.videoId;
+    // Adicionamos autoplay=1 para o vídeo começar a tocar assim que abrir
+    lightboxIframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+    lightbox.classList.remove('hidden');
+  });
+});
+
+function closeLightbox() {
+  // Importante: limpamos o src para parar o vídeo de tocar no fundo
+  lightboxIframe.src = '';
+  lightbox.classList.add('hidden');
+}
+
+lightboxCloseBtn.addEventListener('click', closeLightbox);
+
+// Opcional: fechar o lightbox clicando fora do vídeo
+lightbox.addEventListener('click', (e) => {
+  if (e.target === lightbox) {
+    closeLightbox();
+  }
+});
+// --- FIM DO NOVO JS ---
+
+  </script>
+
+</body>
+
+</html>
