@@ -1,2 +1,1 @@
-# Anne-frank-Work-Fatec
-Trabalho do livro "O diário de Anne Frank".
+Este site resume de forma clara e respeitosa o livro O Diário de Anne Frank, apresentando biografia, contexto histórico, linha do tempo com os fatos principais, curiosidades e trechos para estudo. O objetivo é ajudar na apresentação escolar de forma simples, organizada e visualmente agradável.
